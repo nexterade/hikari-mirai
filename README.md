@@ -4,18 +4,18 @@
 
 HIKARI ./MIRAI is a Japanese Language & Creative Workspace that brings language utilities, Japanese learning, and character/worldbuilding creation into one responsive web application.
 
-## v0.3.0 — Learning Release
+## v0.4.0 — Review Release
 
 Included:
-- 10 draft N5 lessons with quizzes, mistake practice, and progress backup/restore
+- Indonesian and English (follows the browser language; switch with the ID/EN button)
+- 10 draft N5 lessons, quizzes, mistake practice, and spaced-repetition flashcards
+- Study stats and progress backup/restore
 - Kana library, starter kanji explorer, romaji, furigana, typography, text lab, symbols
-- Four themes; settings and progress are saved on this device
 
-The lesson and kanji data are drafts that still need a fluent reviewer.
+The lesson, kanji, and translation data are drafts that still need a fluent reviewer.
 
 Not yet implemented:
 - N4–N1 content and a Japanese dictionary
-- Spaced repetition and study-time analytics
 - Character studio, worldbuilding, full backup, and offline (service worker) support
 
 Listen buttons use the browser's speech voices. Some browsers offer online voices,

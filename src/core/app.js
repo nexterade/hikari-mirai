@@ -13,7 +13,7 @@ window.Mirai = window.Mirai || {};
   let timer;
   M.toast = message => {
     const box = M.$('#toast');
-    box.textContent = message;
+    box.textContent = M.t ? M.t(message) : message;
     box.classList.add('show');
     clearTimeout(timer);
     timer = setTimeout(() => box.classList.remove('show'), 1800);

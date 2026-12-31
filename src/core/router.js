@@ -16,7 +16,7 @@
         el.classList.toggle('active', on);
         if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
       });
-      M.$('#pageName').textContent = NAMES[page];
+      M.$('#pageName').textContent = M.t(NAMES[page]);
       M.$('#sidebar').classList.remove('open');
       if (last !== page) window.scrollTo(0, 0);
       last = page;

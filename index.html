@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles/components.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script defer src="src/core/app.js"></script>
+  <script defer src="src/core/i18n.js"></script>
   <script defer src="src/core/theme.js"></script>
   <script defer src="src/core/router.js"></script>
   <script defer src="src/core/navigation.js"></script>
@@ -24,6 +25,8 @@
   <script defer src="src/data/kanji.js"></script>
   <script defer src="src/modules/explore/typography.js"></script>
   <script defer src="src/data/n5.js"></script>
+  <script defer src="src/data/id.js"></script>
+  <script defer src="src/modules/learn/srs.js"></script>
   <script defer src="src/modules/learn/engine.js"></script>
   <script defer src="src/modules/learn/learn.js"></script>
   <script defer src="src/modules/explore/explore.js"></script>
@@ -46,7 +49,7 @@
       <div class="sidebar-bottom">
         <div class="mini-status"><span class="status-dot"></span><span>LOCAL WORKSPACE</span></div>
         <button class="nav-link settings-link" data-route="settings"><span>⚙</span> Settings</button>
-        <div class="version">MIRAI <span>v0.3.0</span></div>
+        <div class="version">MIRAI <span>v0.4.0</span></div>
       </div>
     </aside>
 
@@ -56,6 +59,7 @@
         <div class="breadcrumb"><span>HIKARI ./MIRAI</span><b>/</b><strong id="pageName">Overview</strong></div>
         <div class="top-actions">
           <span class="local-pill"><span class="status-dot"></span> No account needed</span>
+          <button class="icon-button mono" id="langButton" aria-label="Language">EN</button>
           <button class="icon-button theme-toggle" id="themeButton" aria-label="Toggle theme">☼</button>
         </div>
       </header>
@@ -100,7 +104,7 @@
 
           <div class="bottom-grid">
             <section class="panel welcome-panel"><div class="panel-kicker">A NOTE FROM MIRAI</div><h3>Start small. Stay curious.</h3><p>Your workspace is ready for its first ideas. Choose a path above to begin exploring. Your local preferences are saved on this device.</p><span class="japanese-note">少しずつ、未来へ。</span></section>
-            <section class="panel release-panel"><div class="panel-kicker">RELEASE TRACKER</div><div class="release-version">v0.3.0 <span>LEARN</span></div><div class="release-line"><span></span></div><p>Explore tools and N5 lessons are ready to use</p><div class="release-foot"><span>STATUS</span><strong>EARLY BUILD</strong></div></section>
+            <section class="panel release-panel"><div class="panel-kicker">RELEASE TRACKER</div><div class="release-version">v0.4.0 <span>LEARN</span></div><div class="release-line"><span></span></div><p>Explore tools and N5 lessons are ready to use</p><div class="release-foot"><span>STATUS</span><strong>EARLY BUILD</strong></div></section>
           </div>
         </section>
 
@@ -151,10 +155,11 @@
           <div class="eyebrow">PREFERENCES</div><h1>Make it <span>your space.</span></h1>
           <p class="page-intro">Manage the appearance and local behavior of this workspace.</p>
           <div class="settings-card"><div><h3>Appearance</h3><p>Hikari Green is the default. Night Bloom and Soft Sakura are still here.</p></div><select id="themeSelect" aria-label="Theme"></select></div>
+          <div class="settings-card"><div><h3>Language</h3><p>Choose the interface and lesson language.</p></div><select id="langSelect" aria-label="Language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></div>
           <div class="settings-card"><div><h3>Local-first foundation</h3><p>This release does not require an account or remote backend.</p></div><span class="settings-state">ON DEVICE</span></div>
         </section>
       </div>
-      <footer class="footer"><span>HIKARI ./MIRAI</span><span>WORDS. KNOWLEDGE. IMAGINATION.</span><span>v0.3.0</span></footer>
+      <footer class="footer"><span>HIKARI ./MIRAI</span><span>WORDS. KNOWLEDGE. IMAGINATION.</span><span>v0.4.0</span></footer>
     </main>
   </div>
   <div id="toast" class="toast" role="status"></div>

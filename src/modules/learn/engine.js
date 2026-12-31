@@ -10,21 +10,23 @@
     return a;
   }
 
-  function vocabQuestion(item, pool, kind, random) {
+  function vocabQuestion(item, pool, kind, random, t) {
     const field = { meaning: 'meaning', reading: 'reading', term: 'term' }[kind];
     const others = [...new Set(shuffle(pool, random).map(v => v[field]))].filter(x => x !== item[field]).slice(0, 3);
     const prompt = kind === 'term' ? item.meaning : item.term;
     const ask = { meaning: 'What does it mean?', reading: 'How is it read?', term: 'Which is the Japanese word?' }[kind];
-    return { id: item.id, ask, prompt, answer: item[field], options: shuffle([item[field], ...others], random) };
+    return { id: item.id, ask: t(ask), prompt, answer: item[field], options: shuffle([item[field], ...others], random) };
   }
 
-  const grammarQuestion = (g, random) => ({
-    id: g.id, ask: `Fill the blank: ${g.quiz.translation}`, prompt: g.quiz.sentence,
+  const grammarQuestion = (g, random, t) => ({
+    id: g.id, ask: t('Fill the blank: {0}', g.quiz.translation), prompt: g.quiz.sentence,
     answer: g.quiz.answer, options: shuffle([g.quiz.answer, ...g.quiz.wrong], random)
   });
 
+  const english = (text, value) => text.replace('{0}', value);
+
   // ids limits the quiz to those items (used to practise mistakes).
-  function buildQuiz(lessons, ids, random = Math.random) {
+  function buildQuiz(lessons, ids, random = Math.random, t = english) {
     const pool = lessons.flatMap(l => l.vocab);
     const wanted = ids && new Set(ids);
     const questions = [];
@@ -32,9 +34,9 @@
       for (const item of lesson.vocab) {
         if (wanted && !wanted.has(item.id)) continue;
         const kinds = item.term === item.reading ? ['meaning', 'term'] : ['meaning', 'term', 'reading'];
-        questions.push(vocabQuestion(item, pool, kinds[Math.floor(random() * kinds.length)], random));
+        questions.push(vocabQuestion(item, pool, kinds[Math.floor(random() * kinds.length)], random, t));
       }
-      for (const g of lesson.grammar) if (!wanted || wanted.has(g.id)) questions.push(grammarQuestion(g, random));
+      for (const g of lesson.grammar) if (!wanted || wanted.has(g.id)) questions.push(grammarQuestion(g, random, t));
     }
     return shuffle(questions, random);
   }
@@ -64,6 +66,15 @@
     return next;
   }
 
+  // Flashcard fields are optional so 0.3.0 backups still load.
+  function validReview(d) {
+    const map = x => x === undefined || (x !== null && typeof x === 'object' && !Array.isArray(x));
+    const finite = (o, keys) => o && keys.every(k => Number.isFinite(o[k]) && o[k] >= 0);
+    return map(d.cards) && map(d.days) && (d.deck === undefined || (Array.isArray(d.deck) && d.deck.every(x => typeof x === 'string'))) &&
+      Object.values(d.cards || {}).every(c => finite(c, ['interval', 'ease', 'reps', 'due', 'lapses'])) &&
+      Object.values(d.days || {}).every(x => finite(x, ['reviews', 'ms', 'fresh']));
+  }
+
   // Returns a clean progress object, or null when the input is not a valid backup.
   function parseProgress(text) {
     try {
@@ -73,7 +84,7 @@
       if (!Array.isArray(d.missed) || !d.missed.every(x => typeof x === 'string')) return null;
       if (!d.lessons || typeof d.lessons !== 'object' || Array.isArray(d.lessons)) return null;
       const ok = Object.values(d.lessons).every(l => l && num(l.best) && l.best <= 100 && num(l.attempts));
-      return ok ? d : null;
+      return ok && validReview(d) ? d : null;
     } catch { return null; }
   }
 

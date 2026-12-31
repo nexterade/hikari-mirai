@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0] — 2026-12-31
+### Added
+- Indonesian interface, lesson content, and kanji meanings (draft); English stays available
+- Flashcards with spaced repetition (Again / Hard / Good / Easy), 10 new cards a day
+- Study stats: reviews, streak, minutes, cards learned, 7-day history and forecast
+- Progress backup now includes flashcards; 0.3.0 backups still load
+
+### Fixed
+- The quiz "Next" button was visible before an answer was chosen (0.3.0)
+
 ## [0.3.0] — 2026-12-31
 ### Added
 - Learn domain: 10 draft N5 lessons (100 words with examples, 20 grammar points)
