@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0] — 2026-12-31
+### Added
+- Learn domain: 10 draft N5 lessons (100 words with examples, 20 grammar points)
+- Quizzes (meaning, reading, word, fill-the-blank), pass mark 80%, mistake practice
+- Local progress with JSON backup and restore
+- Listen buttons using the device's Japanese voice, when one exists
+
 ## [0.2.0] — 2026-12-31
 ### Added
 - Explore tools: kana library, starter kanji explorer (draft data), romaji converter,

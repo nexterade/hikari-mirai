@@ -23,6 +23,9 @@
   <script defer src="src/modules/explore/text.js"></script>
   <script defer src="src/data/kanji.js"></script>
   <script defer src="src/modules/explore/typography.js"></script>
+  <script defer src="src/data/n5.js"></script>
+  <script defer src="src/modules/learn/engine.js"></script>
+  <script defer src="src/modules/learn/learn.js"></script>
   <script defer src="src/modules/explore/explore.js"></script>
   <script defer src="src/main.js"></script>
 </head>
@@ -43,7 +46,7 @@
       <div class="sidebar-bottom">
         <div class="mini-status"><span class="status-dot"></span><span>LOCAL WORKSPACE</span></div>
         <button class="nav-link settings-link" data-route="settings"><span>⚙</span> Settings</button>
-        <div class="version">MIRAI <span>v0.2.0</span></div>
+        <div class="version">MIRAI <span>v0.3.0</span></div>
       </div>
     </aside>
 
@@ -97,7 +100,7 @@
 
           <div class="bottom-grid">
             <section class="panel welcome-panel"><div class="panel-kicker">A NOTE FROM MIRAI</div><h3>Start small. Stay curious.</h3><p>Your workspace is ready for its first ideas. Choose a path above to begin exploring. Your local preferences are saved on this device.</p><span class="japanese-note">少しずつ、未来へ。</span></section>
-            <section class="panel release-panel"><div class="panel-kicker">RELEASE TRACKER</div><div class="release-version">v0.2.0 <span>EXPLORE</span></div><div class="release-line"><span></span></div><p>Japanese language tools are ready to use</p><div class="release-foot"><span>STATUS</span><strong>EARLY BUILD</strong></div></section>
+            <section class="panel release-panel"><div class="panel-kicker">RELEASE TRACKER</div><div class="release-version">v0.3.0 <span>LEARN</span></div><div class="release-line"><span></span></div><p>Explore tools and N5 lessons are ready to use</p><div class="release-foot"><span>STATUS</span><strong>EARLY BUILD</strong></div></section>
           </div>
         </section>
 
@@ -131,15 +134,8 @@
 
         <section class="page placeholder-page" id="page-learn">
           <div class="eyebrow">02 / JAPANESE LEARNING</div><h1>Learn <span>with purpose.</span></h1>
-          <p class="page-intro">A structured learning space designed to grow with your Japanese ability.</p>
-          <div class="level-grid">
-            <div class="level-card"><span>BEGINNER</span><strong>N5</strong><p>Foundations, kana, essential vocabulary, and basic grammar.</p></div>
-            <div class="level-card"><span>ELEMENTARY</span><strong>N4</strong><p>Everyday expressions, sentence patterns, and reading practice.</p></div>
-            <div class="level-card"><span>INTERMEDIATE</span><strong>N3</strong><p>Broader vocabulary, connected grammar, and practical comprehension.</p></div>
-            <div class="level-card"><span>UPPER INTERMEDIATE</span><strong>N2</strong><p>Complex texts, nuanced expressions, and advanced comprehension.</p></div>
-            <div class="level-card"><span>ADVANCED</span><strong>N1</strong><p>High-level language use, abstract topics, and precise interpretation.</p></div>
-          </div>
-          <div class="notice"><strong>Curriculum note</strong><p>JLPT level groupings are planned as an editorially curated learning structure. They are not presented as an official exhaustive vocabulary or kanji list.</p></div>
+          <p class="page-intro">Short N5 lessons with vocabulary, grammar, and quizzes. Progress stays on this device.</p>
+          <div id="learnView"></div>
         </section>
 
         <section class="page placeholder-page" id="page-create">
@@ -158,7 +154,7 @@
           <div class="settings-card"><div><h3>Local-first foundation</h3><p>This release does not require an account or remote backend.</p></div><span class="settings-state">ON DEVICE</span></div>
         </section>
       </div>
-      <footer class="footer"><span>HIKARI ./MIRAI</span><span>WORDS. KNOWLEDGE. IMAGINATION.</span><span>v0.2.0</span></footer>
+      <footer class="footer"><span>HIKARI ./MIRAI</span><span>WORDS. KNOWLEDGE. IMAGINATION.</span><span>v0.3.0</span></footer>
     </main>
   </div>
   <div id="toast" class="toast" role="status"></div>
