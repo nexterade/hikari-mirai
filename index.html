@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17151f">
+  <meta name="description" content="HIKARI ./MIRAI — Words. Knowledge. Imagination.">
+  <title>HIKARI ./MIRAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="HIKARI MIRAI home">
+        <span class="brand-mark">光</span>
+        <span><strong>HIKARI <i>./</i>MIRAI</strong><small>LANGUAGE & CREATIVE WORKSPACE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home" data-route="home"><span>⌂</span> Overview</a>
+        <a class="nav-link" href="#explore" data-route="explore"><span>◈</span> Explore <em>01</em></a>
+        <a class="nav-link" href="#learn" data-route="learn"><span>文</span> Learn <em>02</em></a>
+        <a class="nav-link" href="#create" data-route="create"><span>✳</span> Create <em>03</em></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-status"><span class="status-dot"></span><span>LOCAL WORKSPACE</span></div>
+        <button class="nav-link settings-link" data-route="settings"><span>⚙</span> Settings</button>
+        <div class="version">MIRAI <span>v0.1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuButton" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>HIKARI ./MIRAI</span><b>/</b><strong id="pageName">Overview</strong></div>
+        <div class="top-actions">
+          <span class="local-pill"><span class="status-dot"></span> Offline-ready foundation</span>
+          <button class="icon-button theme-toggle" id="themeButton" aria-label="Toggle theme">☼</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE SPACE</div>
+              <h1>Make room for<br><span>what’s next.</span></h1>
+              <p>Explore the Japanese language, build your knowledge, and bring original characters to life—all in one workspace.</p>
+              <div class="hero-actions"><a class="button primary" href="#explore">Explore workspace <span>↗</span></a><span class="hero-note">Words. Knowledge. Imagination.</span></div>
+            </div>
+            <div class="hero-art" aria-label="Decorative Japanese-inspired graphic">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="hero-kanji">未<br>来</div><div class="hero-caption">MIRAI / みらい</div>
+              <span class="spark spark-a">✳</span><span class="spark spark-b">✧</span>
+            </div>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">THREE PATHS, ONE WORKSPACE</div><h2>Choose your direction</h2></div><span class="section-index">01 — 03</span></div>
+          <div class="domain-grid">
+            <a class="domain-card explore-card" href="#explore">
+              <div class="card-top"><span class="domain-number">01 / EXPLORE</span><span class="card-arrow">↗</span></div>
+              <div class="domain-symbol">あ<span>ア</span></div><h3>Explore</h3>
+              <p>Japanese language tools, writing systems, kanji, typography, and text utilities.</p>
+              <div class="card-tags"><span>KANA</span><span>KANJI</span><span>TYPOGRAPHY</span></div>
+            </a>
+            <a class="domain-card learn-card" href="#learn">
+              <div class="card-top"><span class="domain-number">02 / LEARN</span><span class="card-arrow">↗</span></div>
+              <div class="domain-symbol">学<span>習</span></div><h3>Learn</h3>
+              <p>Build Japanese skills through structured levels, lessons, practice, and review.</p>
+              <div class="card-tags"><span>JLPT N5–N1</span><span>VOCAB</span><span>GRAMMAR</span></div>
+            </a>
+            <a class="domain-card create-card" href="#create">
+              <div class="card-top"><span class="domain-number">03 / CREATE</span><span class="card-arrow">↗</span></div>
+              <div class="domain-symbol">創<span>造</span></div><h3>Create</h3>
+              <p>Design original characters, develop relationships, and shape fictional worlds.</p>
+              <div class="card-tags"><span>CHARACTERS</span><span>WORLDBUILDING</span></div>
+            </a>
+          </div>
+
+          <div class="bottom-grid">
+            <section class="panel welcome-panel"><div class="panel-kicker">A NOTE FROM MIRAI</div><h3>Start small. Stay curious.</h3><p>Your workspace is ready for its first ideas. Choose a path above to begin exploring. Your local preferences are saved on this device.</p><span class="japanese-note">少しずつ、未来へ。</span></section>
+            <section class="panel release-panel"><div class="panel-kicker">RELEASE TRACKER</div><div class="release-version">v0.1.0 <span>FOUNDATION</span></div><div class="release-line"><span></span></div><p>Application shell and visual foundation</p><div class="release-foot"><span>STATUS</span><strong>INITIAL BUILD</strong></div></section>
+          </div>
+        </section>
+
+        <section class="page placeholder-page" id="page-explore">
+          <div class="eyebrow">01 / LANGUAGE UTILITIES</div><h1>Explore <span>the details.</span></h1>
+          <p class="page-intro">A practical toolkit for Japanese writing systems, kanji, text, and typography.</p>
+          <div class="feature-grid">
+            <article class="feature-card"><b>あ / ア</b><h3>Kana Library</h3><p>Hiragana, Katakana, dakuten, yōon, and small kana reference.</p><span>PLANNED MODULE</span></article>
+            <article class="feature-card"><b>漢</b><h3>Kanji Explorer</h3><p>Browse readings, meanings, stroke counts, and level classifications.</p><span>PLANNED MODULE</span></article>
+            <article class="feature-card"><b>あ → a</b><h3>Romaji Converter</h3><p>Convert Japanese kana and romaji with clear ambiguity notes.</p><span>PLANNED MODULE</span></article>
+            <article class="feature-card"><b>文</b><h3>Typography Lab</h3><p>Preview Japanese typography, spacing, size, and writing direction.</p><span>PLANNED MODULE</span></article>
+          </div>
+        </section>
+
+        <section class="page placeholder-page" id="page-learn">
+          <div class="eyebrow">02 / JAPANESE LEARNING</div><h1>Learn <span>with purpose.</span></h1>
+          <p class="page-intro">A structured learning space designed to grow with your Japanese ability.</p>
+          <div class="level-grid">
+            <div class="level-card"><span>BEGINNER</span><strong>N5</strong><p>Foundations, kana, essential vocabulary, and basic grammar.</p></div>
+            <div class="level-card"><span>ELEMENTARY</span><strong>N4</strong><p>Everyday expressions, sentence patterns, and reading practice.</p></div>
+            <div class="level-card"><span>INTERMEDIATE</span><strong>N3</strong><p>Broader vocabulary, connected grammar, and practical comprehension.</p></div>
+            <div class="level-card"><span>UPPER INTERMEDIATE</span><strong>N2</strong><p>Complex texts, nuanced expressions, and advanced comprehension.</p></div>
+            <div class="level-card"><span>ADVANCED</span><strong>N1</strong><p>High-level language use, abstract topics, and precise interpretation.</p></div>
+          </div>
+          <div class="notice"><strong>Curriculum note</strong><p>JLPT level groupings are planned as an editorially curated learning structure. They are not presented as an official exhaustive vocabulary or kanji list.</p></div>
+        </section>
+
+        <section class="page placeholder-page" id="page-create">
+          <div class="eyebrow">03 / CREATIVE STUDIO</div><h1>Create <span>new worlds.</span></h1>
+          <p class="page-intro">A flexible studio for original characters, connected stories, and fictional settings.</p>
+          <div class="create-preview">
+            <div class="preview-avatar">創</div><div><span class="panel-kicker">CHARACTER WORKSPACE</span><h2>Your next character starts here.</h2><p>Build identity, appearance, personality, background, wardrobe, relationships, and timelines in one structured profile.</p><span class="coming-label">CHARACTER STUDIO — PLANNED</span></div>
+          </div>
+          <div class="feature-grid compact"><article class="feature-card"><b>01</b><h3>Character Profiles</h3><p>Organize identity, traits, and biography.</p></article><article class="feature-card"><b>02</b><h3>Relationship Map</h3><p>Connect characters and define their dynamics.</p></article><article class="feature-card"><b>03</b><h3>Worldbuilding</h3><p>Develop places, lore, and story timelines.</p></article></div>
+        </section>
+
+        <section class="page placeholder-page" id="page-settings">
+          <div class="eyebrow">PREFERENCES</div><h1>Make it <span>your space.</span></h1>
+          <p class="page-intro">Manage the appearance and local behavior of this workspace.</p>
+          <div class="settings-card"><div><h3>Appearance</h3><p>Switch between the Night Bloom and Soft Sakura themes.</p></div><button class="button secondary" id="settingsTheme">Toggle theme</button></div>
+          <div class="settings-card"><div><h3>Local-first foundation</h3><p>This release does not require an account or remote backend.</p></div><span class="settings-state">ON DEVICE</span></div>
+        </section>
+      </div>
+      <footer class="footer"><span>HIKARI ./MIRAI</span><span>WORDS. KNOWLEDGE. IMAGINATION.</span><span>v0.1.0</span></footer>
+    </main>
+  </div>
+</body>
+</html>
