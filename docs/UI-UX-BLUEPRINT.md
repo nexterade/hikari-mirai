@@ -4,6 +4,8 @@
 Modern Japanese Creative Workspace × restrained anime aesthetic. It should feel like professional creative software, not an anime game.
 
 ## Themes
+Default: Hikari Dark / Hikari Light (HIKARI green). Optional:
+
 ### Night Bloom
 - Background: `#17151F`
 - Surface: `#24202E`

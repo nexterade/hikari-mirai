@@ -1,28 +1,28 @@
-# HIKARI ./MIRAI
+# ▸_ HIKARI ./MIRAI
 
 **Words. Knowledge. Imagination.**
 
 HIKARI ./MIRAI is a Japanese Language & Creative Workspace that brings language utilities, Japanese learning, and character/worldbuilding creation into one responsive web application.
 
-## v0.1.0 — Foundation Release
+## v0.2.0 — Explore Release
 
 Included:
-- Responsive application shell and dashboard
-- EXPLORE / LEARN / CREATE domain navigation
-- Light and Dark themes
-- Local settings persistence
-- Modular vanilla HTML/CSS/JavaScript structure
-- Product, UI/UX, architecture, and data-schema planning documents
+- Kana library, romaji converter, furigana helper, typography lab, text lab, symbols
+- Starter kanji explorer (draft data, not yet checked against a dictionary)
+- Four themes, saved on this device
+- Responsive shell with EXPLORE / LEARN / CREATE navigation
 
 Not yet implemented:
-- Full Japanese dictionary and curated JLPT curriculum
-- Spaced-repetition engine and lesson content
-- Advanced character studio, relationship graph, and worldbuilding tools
-- Full import/export and backup workflows
+- Japanese dictionary and curated JLPT curriculum
+- Lessons, spaced repetition, character studio and worldbuilding
+- Full import/export, backup and offline (service worker) support
 
 ## Run locally
 
-Open `index.html` in a modern browser. For service-worker/PWA testing, serve the folder from a local HTTP server.
+Unzip, then open `index.html` in a modern browser. No install or build step.
+Web fonts load from Google Fonts when online; system fonts are used otherwise.
+
+Tests (developers only): `node --test tests/*.test.js`
 
 ## Hosting
 

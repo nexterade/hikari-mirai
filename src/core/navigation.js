@@ -1,11 +1,15 @@
-export function initNavigation() {
-  document.querySelector('#menuButton').addEventListener('click', () => {
-    document.querySelector('#sidebar').classList.toggle('open');
-  });
-  document.addEventListener('click', event => {
-    const sidebar = document.querySelector('#sidebar');
-    if (sidebar.classList.contains('open') && !sidebar.contains(event.target) && !event.target.closest('#menuButton')) {
-      sidebar.classList.remove('open');
-    }
-  });
-}
+(function (M) {
+  M.initNavigation = function () {
+    const sidebar = M.$('#sidebar');
+    const button = M.$('#menuButton');
+    const set = open => {
+      sidebar.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    button.addEventListener('click', () => set(!sidebar.classList.contains('open')));
+    document.addEventListener('click', event => {
+      if (!sidebar.contains(event.target) && !event.target.closest('#menuButton')) set(false);
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') set(false); });
+  };
+})(window.Mirai);

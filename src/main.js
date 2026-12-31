@@ -1,7 +1,6 @@
-import { initRouter } from './core/router.js';
-import { initTheme } from './core/theme.js';
-import { initNavigation } from './core/navigation.js';
-
-initTheme();
-initRouter();
-initNavigation();
+(function (M) {
+  M.initTheme();
+  M.initNavigation();
+  M.initExplore();
+  M.initRouter();
+})(window.Mirai);

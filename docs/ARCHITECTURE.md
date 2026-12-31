@@ -1,7 +1,8 @@
 # Architecture
 
 ## Baseline stack
-- Vanilla HTML, CSS, and JavaScript ES Modules.
+- Vanilla HTML, CSS, and JavaScript. Ordinary deferred scripts under `window.Mirai`
+  (ES modules are blocked when the page is opened from disk).
 - Static hosting compatible with GitHub Pages.
 - No framework or build step required in the foundation.
 - Browser-native APIs.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#17151f">
+  <meta name="theme-color" content="#141414">
   <meta name="description" content="HIKARI ./MIRAI — Words. Knowledge. Imagination.">
   <title>HIKARI ./MIRAI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,24 @@
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/layout.css">
   <link rel="stylesheet" href="styles/components.css">
-  <script type="module" src="src/main.js"></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script defer src="src/core/app.js"></script>
+  <script defer src="src/core/theme.js"></script>
+  <script defer src="src/core/router.js"></script>
+  <script defer src="src/core/navigation.js"></script>
+  <script defer src="src/modules/explore/kana.js"></script>
+  <script defer src="src/modules/explore/romaji.js"></script>
+  <script defer src="src/modules/explore/text.js"></script>
+  <script defer src="src/data/kanji.js"></script>
+  <script defer src="src/modules/explore/typography.js"></script>
+  <script defer src="src/modules/explore/explore.js"></script>
+  <script defer src="src/main.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#home" aria-label="HIKARI MIRAI home">
-        <span class="brand-mark">光</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 132 96"><path fill="currentColor" d="M76 72h48v16H76z"/><path class="logo-accent" d="M8 8l60 40-60 40z"/></svg></span>
         <span><strong>HIKARI <i>./</i>MIRAI</strong><small>LANGUAGE & CREATIVE WORKSPACE</small></span>
       </a>
       <div class="side-label">WORKSPACE</div>
@@ -32,16 +43,16 @@
       <div class="sidebar-bottom">
         <div class="mini-status"><span class="status-dot"></span><span>LOCAL WORKSPACE</span></div>
         <button class="nav-link settings-link" data-route="settings"><span>⚙</span> Settings</button>
-        <div class="version">MIRAI <span>v0.1.0</span></div>
+        <div class="version">MIRAI <span>v0.2.0</span></div>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <button class="mobile-menu icon-button" id="menuButton" aria-label="Open navigation">☰</button>
+        <button class="mobile-menu icon-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
         <div class="breadcrumb"><span>HIKARI ./MIRAI</span><b>/</b><strong id="pageName">Overview</strong></div>
         <div class="top-actions">
-          <span class="local-pill"><span class="status-dot"></span> Offline-ready foundation</span>
+          <span class="local-pill"><span class="status-dot"></span> No account needed</span>
           <button class="icon-button theme-toggle" id="themeButton" aria-label="Toggle theme">☼</button>
         </div>
       </header>
@@ -86,18 +97,35 @@
 
           <div class="bottom-grid">
             <section class="panel welcome-panel"><div class="panel-kicker">A NOTE FROM MIRAI</div><h3>Start small. Stay curious.</h3><p>Your workspace is ready for its first ideas. Choose a path above to begin exploring. Your local preferences are saved on this device.</p><span class="japanese-note">少しずつ、未来へ。</span></section>
-            <section class="panel release-panel"><div class="panel-kicker">RELEASE TRACKER</div><div class="release-version">v0.1.0 <span>FOUNDATION</span></div><div class="release-line"><span></span></div><p>Application shell and visual foundation</p><div class="release-foot"><span>STATUS</span><strong>INITIAL BUILD</strong></div></section>
+            <section class="panel release-panel"><div class="panel-kicker">RELEASE TRACKER</div><div class="release-version">v0.2.0 <span>EXPLORE</span></div><div class="release-line"><span></span></div><p>Japanese language tools are ready to use</p><div class="release-foot"><span>STATUS</span><strong>EARLY BUILD</strong></div></section>
           </div>
         </section>
 
         <section class="page placeholder-page" id="page-explore">
           <div class="eyebrow">01 / LANGUAGE UTILITIES</div><h1>Explore <span>the details.</span></h1>
           <p class="page-intro">A practical toolkit for Japanese writing systems, kanji, text, and typography.</p>
-          <div class="feature-grid">
-            <article class="feature-card"><b>あ / ア</b><h3>Kana Library</h3><p>Hiragana, Katakana, dakuten, yōon, and small kana reference.</p><span>PLANNED MODULE</span></article>
-            <article class="feature-card"><b>漢</b><h3>Kanji Explorer</h3><p>Browse readings, meanings, stroke counts, and level classifications.</p><span>PLANNED MODULE</span></article>
-            <article class="feature-card"><b>あ → a</b><h3>Romaji Converter</h3><p>Convert Japanese kana and romaji with clear ambiguity notes.</p><span>PLANNED MODULE</span></article>
-            <article class="feature-card"><b>文</b><h3>Typography Lab</h3><p>Preview Japanese typography, spacing, size, and writing direction.</p><span>PLANNED MODULE</span></article>
+          <nav class="tabs" aria-label="Explore tools"><a href="#explore/kana" data-tool="kana">Kana</a><a href="#explore/kanji" data-tool="kanji">Kanji</a><a href="#explore/romaji" data-tool="romaji">Romaji</a><a href="#explore/furigana" data-tool="furigana">Furigana</a><a href="#explore/typography" data-tool="typography">Typography</a><a href="#explore/text" data-tool="text">Text Lab</a><a href="#explore/symbols" data-tool="symbols">Symbols</a></nav>
+          <div class="tool" id="tool-kana">
+            <div class="toolbar"><div id="kanaScript" class="chips" role="group" aria-label="Script"></div><div id="kanaGroup" class="chips" role="group" aria-label="Kana group"></div><input id="kanaSearch" type="search" placeholder="Find: ka, shi, ぬ" aria-label="Find kana"></div><div class="split"><div id="kanaGrid" class="kana-grid"></div><aside class="panel inspector" aria-live="polite"><div class="big" id="kanaBig" lang="ja"></div><strong id="kanaRomaji"></strong><p id="kanaPair"></p><button type="button" class="button secondary" id="kanaCopy">Copy</button></aside></div>
+          </div>
+          <div class="tool" id="tool-kanji">
+            <div class="toolbar"><input id="kanjiSearch" type="search" placeholder="Meaning, reading, strokes or kanji" aria-label="Find kanji"><span id="kanjiCount" class="mono" aria-live="polite"></span></div><p class="hint">Draft starter set of beginner kanji. Not an official JLPT list and not yet checked against a dictionary.</p><div class="split"><div id="kanjiGrid" class="kana-grid" data-columns="5"></div><aside class="panel inspector" aria-live="polite"><div class="big" id="kanjiBig" lang="ja"></div><strong id="kanjiMeaning"></strong><p id="kanjiInfo"></p><button type="button" class="button secondary" id="kanjiCopy">Copy</button></aside></div>
+          </div>
+          <div class="tool" id="tool-romaji">
+            <div id="romajiMode" class="chips" role="group" aria-label="Direction"></div><label for="romajiInput">Input</label><textarea id="romajiInput" rows="5" lang="ja" placeholder="こんにちは"></textarea><label for="romajiOutput">Result</label><textarea id="romajiOutput" rows="5" readonly></textarea><div class="actions"><button type="button" class="button primary" id="romajiCopy">Copy result</button></div><p class="hint">Hepburn-style, spelled as written: particles は, へ, を stay ha, he, wo. ぢ and づ read as ji and zu, so they cannot be restored from those. Kanji are left unchanged.</p>
+          </div>
+          <div class="tool" id="tool-furigana">
+            <label for="furiInput">Text with readings</label><textarea id="furiInput" rows="4" lang="ja">私（わたし）は{今日|きょう}、日本語（にほんご）を勉強（べんきょう）します。</textarea><p class="hint">Write 漢字（かんじ）, or {今日|きょう} for any span. Readings are typed by you, not guessed.</p><div id="furiPreview" class="preview" lang="ja"></div><div class="actions"><button type="button" class="button primary" id="furiCopy">Copy ruby HTML</button></div>
+          </div>
+          <div class="tool" id="tool-typography">
+            <label for="typeText">Specimen text</label><textarea id="typeText" rows="3" lang="ja">少しずつ、未来へ。
+ことばとコーヒー。</textarea><div class="controls"><label>Font<select id="typeFont"><option value="sans">Gothic (sans)</option><option value="serif">Mincho (serif)</option><option value="mono">Monospace</option></select></label><label>Size<input id="typeSize" type="range" min="16" max="96" step="1" value="40"></label><label>Weight<input id="typeWeight" type="range" min="400" max="700" step="100" value="500"></label><label>Line height<input id="typeLine" type="range" min="1" max="2.6" step="0.1" value="1.6"></label><label>Letter spacing<input id="typeSpacing" type="range" min="-0.05" max="0.5" step="0.01" value="0.05"></label><label class="check"><input id="typeVertical" type="checkbox"> Vertical writing</label></div><p class="mono" id="typeValues"></p><div id="typePreview" class="preview specimen" lang="ja" tabindex="0" aria-label="Preview"></div><div class="actions" id="typeExport"><button type="button" class="button secondary" data-export="txt">Save TXT</button><button type="button" class="button secondary" data-export="html">Save HTML</button><button type="button" class="button secondary" data-export="css">Save CSS</button><button type="button" class="button secondary" data-export="png">Save PNG</button></div>
+          </div>
+          <div class="tool" id="tool-text">
+            <label for="textInput">Your text</label><textarea id="textInput" rows="8" lang="ja" placeholder="Paste Japanese or mixed text"></textarea><div class="chips" id="textActions"></div><div class="actions"><button type="button" class="button secondary" id="textUndo">Undo</button><button type="button" class="button secondary" id="textSave">Save TXT</button><button type="button" class="button primary" id="textCopy">Copy</button></div><div id="textStats" class="stats"></div>
+          </div>
+          <div class="tool" id="tool-symbols">
+            <p class="hint">Select a symbol to copy it.</p><div id="symbolList"></div>
           </div>
         </section>
 
@@ -126,12 +154,14 @@
         <section class="page placeholder-page" id="page-settings">
           <div class="eyebrow">PREFERENCES</div><h1>Make it <span>your space.</span></h1>
           <p class="page-intro">Manage the appearance and local behavior of this workspace.</p>
-          <div class="settings-card"><div><h3>Appearance</h3><p>Switch between the Night Bloom and Soft Sakura themes.</p></div><button class="button secondary" id="settingsTheme">Toggle theme</button></div>
+          <div class="settings-card"><div><h3>Appearance</h3><p>Hikari Green is the default. Night Bloom and Soft Sakura are still here.</p></div><select id="themeSelect" aria-label="Theme"></select></div>
           <div class="settings-card"><div><h3>Local-first foundation</h3><p>This release does not require an account or remote backend.</p></div><span class="settings-state">ON DEVICE</span></div>
         </section>
       </div>
-      <footer class="footer"><span>HIKARI ./MIRAI</span><span>WORDS. KNOWLEDGE. IMAGINATION.</span><span>v0.1.0</span></footer>
+      <footer class="footer"><span>HIKARI ./MIRAI</span><span>WORDS. KNOWLEDGE. IMAGINATION.</span><span>v0.2.0</span></footer>
     </main>
   </div>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="notice">HIKARI ./MIRAI needs JavaScript.</p></noscript>
 </body>
 </html>
